@@ -48,3 +48,5 @@ xdg-utils
 sddm
 cups
 system-config-printer
+zsh-autosuggestions
+zsh-syntax-highlighting
