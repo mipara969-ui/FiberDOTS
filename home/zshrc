@@ -1,0 +1,27 @@
+# Starship
+eval "$(starship init zsh)"
+
+# Historial
+HISTFILE=~/.zsh_history
+HISTSIZE=10000
+SAVEHIST=10000
+
+setopt HIST_IGNORE_DUPS
+setopt SHARE_HISTORY
+setopt AUTO_CD
+
+# Colores
+autoload -U colors && colors
+
+# Aliases
+alias ls="ls --color=auto"
+alias ll="ls -lah"
+alias la="ls -A"
+alias cls="clear"
+alias update="sudo pacman -Syu"
+alias c="clear"
+
+# Pacman
+alias pacin="sudo pacman -S"
+alias pacrm="sudo pacman -Rns"
+alias pacsearch="pacman -Ss"

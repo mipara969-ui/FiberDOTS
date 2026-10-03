@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+
+wifi="󰤨   Wi-Fi"
+bluetooth="󰂯   Bluetooth"
+audio="   Audio"
+files="󰉋   Archivos"
+notifications="󰂚   Notificaciones"
+screenshot="󰄀   Captura de pantalla"
+clipboard="󰅌   Portapapeles"
+shortcuts="󰌌   Atajos"
+lock="󰌾   Bloquear"
+power="󰐥   Energía"
+
+choice=$(printf "%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s" \
+"$wifi" \
+"$bluetooth" \
+"$audio" \
+"$files" \
+"$notifications" \
+"$screenshot" \
+"$clipboard" \
+"$shortcuts" \
+"$lock" \
+"$power" \
+| rofi -dmenu -i -p "󰣇  MigueOS")
+
+case "$choice" in
+
+    "$wifi")
+        nm-connection-editor
+        ;;
+
+    "$bluetooth")
+        blueman-manager
+        ;;
+
+    "$audio")
+        pavucontrol
+        ;;
+
+    "$files")
+        thunar
+        ;;
+
+    "$notifications")
+        swaync-client -t
+        ;;
+
+    "$screenshot")
+        grim -g "$(slurp)" - | swappy -f -
+        ;;
+
+    "$clipboard")
+        cliphist list |
+        rofi -dmenu -i -p "󰅌  Portapapeles" |
+        cliphist decode |
+        wl-copy
+        ;;
+
+    "$shortcuts")
+        ~/.local/bin/migue-shortcuts
+        ;;
+
+    "$lock")
+        hyprlock
+        ;;
+
+    "$power")
+        ~/.local/bin/powermenu
+        ;;
+
+esac

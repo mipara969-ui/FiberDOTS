@@ -1,0 +1,55 @@
+add_newline = true
+
+format = """
+[](#C52C3B)\
+$os\
+$username\
+[](bg:#3A1117 fg:#C52C3B)\
+$directory\
+[](fg:#3A1117 bg:#1A0B0E)\
+$git_branch\
+$git_status\
+[](fg:#1A0B0E)\
+$fill\
+$cmd_duration\
+$line_break\
+$character
+"""
+
+[os]
+disabled = false
+style = "bg:#C52C3B fg:#090607"
+format = "[$symbol ]($style)"
+
+[os.symbols]
+Arch = "󰣇"
+
+[username]
+show_always = true
+style_user = "bg:#C52C3B fg:#090607 bold"
+format = "[$user ]($style)"
+
+[directory]
+style = "bg:#3A1117 fg:#E8D5D0 bold"
+format = "[ $path ]($style)"
+truncation_length = 3
+
+[git_branch]
+symbol = " "
+style = "bg:#1A0B0E fg:#F04A59"
+format = "[ $symbol$branch ]($style)"
+
+[git_status]
+style = "bg:#1A0B0E fg:#E8D5D0"
+format = "[$all_status$ahead_behind ]($style)"
+
+[cmd_duration]
+min_time = 500
+format = "[󱎫 $duration](fg:#A68A88)"
+
+[fill]
+symbol = " "
+
+[character]
+success_symbol = "[❯](bold #F04A59)"
+error_symbol = "[❯](bold #ff4050)"

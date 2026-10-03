@@ -1,0 +1,27 @@
+decoration {
+    rounding = 12
+
+    blur {
+        enabled = true
+        size = 7
+        passes = 3
+        new_optimizations = true
+    }
+
+    shadow {
+        enabled = true
+        range = 15
+        render_power = 3
+        color = rgba(00000066)
+    }
+}
+
+windowrulev2 = opacity 0.94 0.88,class:^(kitty)$
+$terminal = kitty
+exec-once = hyprpaper
+exec-once = waybar
+
+
+bind = SUPER, RETURN, exec, kitty
+bind = SUPER, SPACE, exec, rofi -show drun
+

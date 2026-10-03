@@ -1,0 +1,190 @@
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: rgba(8, 5, 6, 0.78);
+    color: #e8d5d0;
+
+    border-bottom: 1px solid rgba(197, 44, 59, 0.35);
+}
+
+/* =========================
+   ARCH
+   ========================= */
+
+#custom-arch {
+    color: #f04a59;
+
+    font-size: 18px;
+
+    padding-left: 14px;
+    padding-right: 10px;
+}
+
+/* =========================
+   WORKSPACES
+   ========================= */
+
+#workspaces {
+    background: rgba(20, 8, 10, 0.65);
+
+    border-radius: 10px;
+
+    margin: 5px 0;
+
+    padding: 0 4px;
+}
+
+#workspaces button {
+    color: #8d696c;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 8px;
+
+    padding: 0 8px;
+    margin: 3px 2px;
+}
+
+#workspaces button.active {
+    color: #ffffff;
+
+    background: rgba(197, 44, 59, 0.70);
+}
+
+#workspaces button:hover {
+    color: #ffffff;
+
+    background: rgba(240, 74, 89, 0.35);
+}
+
+/* =========================
+   RELOJ
+   ========================= */
+
+#clock {
+    color: #ead8d3;
+
+    background: rgba(20, 8, 10, 0.65);
+
+    border-radius: 10px;
+
+    padding: 0 12px;
+
+    margin: 5px 0;
+}
+
+/* =========================
+   MODULOS DERECHA
+   ========================= */
+
+#network,
+#bluetooth,
+#pulseaudio,
+#power-profiles-daemon,
+#battery,
+#tray,
+#custom-power {
+    color: #e8d5d0;
+
+    background: rgba(20, 8, 10, 0.65);
+
+    border-radius: 10px;
+
+    padding: 0 10px;
+
+    margin: 5px 2px;
+}
+
+/* =========================
+   WIFI
+   ========================= */
+
+#network.disconnected {
+    color: #c52c3b;
+}
+
+/* =========================
+   BLUETOOTH
+   ========================= */
+
+#bluetooth.connected {
+    color: #f04a59;
+}
+
+#bluetooth.disabled,
+#bluetooth.off {
+    color: #6f5558;
+}
+
+/* =========================
+   AUDIO
+   ========================= */
+
+#pulseaudio.muted {
+    color: #8d696c;
+}
+
+/* =========================
+   POWER PROFILE
+   ========================= */
+
+#power-profiles-daemon.performance {
+    color: #f04a59;
+}
+
+#power-profiles-daemon.balanced {
+    color: #e8d5d0;
+}
+
+#power-profiles-daemon.power-saver {
+    color: #d58b70;
+}
+
+/* =========================
+   BATERIA
+   ========================= */
+
+#battery.warning {
+    color: #f0a0a7;
+}
+
+#battery.critical {
+    color: #ff4050;
+}
+
+#battery.charging {
+    color: #e8d5d0;
+}
+
+/* =========================
+   APAGADO
+   ========================= */
+
+#custom-power {
+    color: #f04a59;
+
+    margin-right: 10px;
+}
+
+#custom-power:hover {
+    color: #ffffff;
+
+    background: rgba(197, 44, 59, 0.55);
+}
+
+/* =========================
+   HOVERS
+   ========================= */
+
+#network:hover,
+#bluetooth:hover,
+#pulseaudio:hover,
+#power-profiles-daemon:hover,
+#battery:hover {
+    background: rgba(197, 44, 59, 0.30);
+}

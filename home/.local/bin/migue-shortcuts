@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+
+shortcuts='
+󰣇  MIGUEOS — ATAJOS
+
+SUPER + ENTER          Terminal
+SUPER + SPACE          Aplicaciones
+SUPER + E              Archivos
+SUPER + N              Notificaciones
+SUPER + V              Portapapeles
+SUPER + L              Bloquear
+SUPER + M              MigueOS Menu
+
+SUPER + SHIFT + S      Guardar captura
+SUPER + PRINT          Copiar captura
+PRINT                  Captura + editor
+
+SUPER + SHIFT + E      Energía
+
+SUPER + 1..9           Cambiar workspace
+SUPER + SHIFT + 1..9   Mover ventana
+
+XF86 Vol +/-           Volumen
+XF86 Brightness +/-    Brillo
+'
+
+printf "%s" "$shortcuts" |
+rofi -dmenu -i -p "󰌌  Atajos"

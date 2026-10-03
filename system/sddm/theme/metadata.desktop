@@ -1,0 +1,11 @@
+[SddmGreeterTheme]
+Name=MigueOS
+Description=MigueOS Cyberpunk Login Theme
+Author=Migue
+License=GPL-3.0
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+Theme-Id=migueos
+Theme-API=2.0
+QtVersion=6

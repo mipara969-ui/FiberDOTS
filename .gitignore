@@ -1,0 +1,15 @@
+*.log
+*.tmp
+.DS_Store
+.cache/
+*.swp
+*.swo
+
+# Nada de secretos
+.ssh/
+.gnupg/
+NetworkManager/
+credentials*
+secrets*
+.env
+.env.*

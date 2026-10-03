@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+
+lock="󰌾  Bloquear"
+suspend="󰤄  Suspender"
+logout="󰗽  Cerrar sesión"
+reboot="󰜉  Reiniciar"
+shutdown="󰐥  Apagar"
+
+choice=$(printf "%s\n%s\n%s\n%s\n%s" \
+"$lock" \
+"$suspend" \
+"$logout" \
+"$reboot" \
+"$shutdown" | rofi -dmenu -i -p "Energía")
+
+case "$choice" in
+    "$lock")
+        hyprlock
+        ;;
+    "$suspend")
+        loginctl lock-session
+        systemctl suspend
+        ;;
+    "$logout")
+        hyprctl dispatch 'hl.dsp.exit()'
+        ;;
+    "$reboot")
+        systemctl reboot
+        ;;
+    "$shutdown")
+        systemctl poweroff
+        ;;
+esac
