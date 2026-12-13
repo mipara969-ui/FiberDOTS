@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+
+import json
+import re
+from pathlib import Path
+
+home = Path.home()
+config = home / ".config"
+state = config / "migueos"
+backup = state / "templates"
+
+backup.mkdir(parents=True, exist_ok=True)
+
+colors = json.loads(
+    (state / "colors.json").read_text()
+)
+
+original = {
+    "eae9c7": "foreground",
+    "b8c1a5": "secondary",
+    "bdc9a3": "accent",
+    "899578": "muted",
+    "171b17": "background"
+}
+
+files = [
+    "hypr/modules/glass.lua",
+    "kitty/kitty.conf",
+    "waybar/style.css",
+    "rofi/glass.rasi",
+    "swaync/style.css",
+    "swayosd/style.css",
+    "quickshell/migueos/Theme.qml",
+    "quickshell/migueos/MediaButton.qml",
+    "quickshell/migueos/MusicPlayer.qml"
+]
+
+replacements = {}
+
+for old, name in original.items():
+    new = colors[name].lstrip("#")
+
+    replacements[old] = new
+
+    old_rgb = tuple(bytes.fromhex(old))
+    new_rgb = tuple(bytes.fromhex(new))
+
+    replacements[", ".join(map(str, old_rgb))] = \
+        ", ".join(map(str, new_rgb))
+
+pattern = re.compile(
+    "|".join(
+        re.escape(k)
+        for k in sorted(
+            replacements, key=len, reverse=True
+        )
+    ),
+    re.IGNORECASE
+)
+
+for relative in files:
+    target = config / relative
+    template = backup / relative
+
+    if not target.exists():
+        continue
+
+    if not template.exists():
+        template.parent.mkdir(
+            parents=True, exist_ok=True
+        )
+        template.write_text(target.read_text())
+
+    text = template.read_text()
+
+    text = pattern.sub(
+        lambda m: replacements[m.group(0).lower()],
+        text
+    )
+
+    target.write_text(text)
+
+print("FiberDOTS: paleta aplicada correctamente.")

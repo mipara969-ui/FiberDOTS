@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+
+CONFIG="$HOME/.config/hypr/hyprlock.conf"
+CURRENT="$HOME/.config/migueos/current-wallpaper"
+RUNTIME="${XDG_RUNTIME_DIR:-/tmp}/migueos-hyprlock.conf"
+
+WALL="$(cat "$CURRENT" 2>/dev/null)"
+
+if [[ -f "$WALL" ]]; then
+    awk -v wall="$WALL" '
+        /^[[:space:]]*path = screenshot/ {
+            print "    path = " wall
+            next
+        }
+        { print }
+    ' "$CONFIG" > "$RUNTIME"
+
+    exec hyprlock -c "$RUNTIME"
+else
+    exec hyprlock -c "$CONFIG"
+fi

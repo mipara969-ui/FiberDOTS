@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+
+CURRENT="$(powerprofilesctl get)"
+
+OPTION="$(printf '%s\n' \
+    '󰌪  Eco' \
+    '󰾅  Balanced' \
+    '󰊴  Gaming' |
+    rofi -dmenu -i -no-custom \
+    -p "Perfil: $CURRENT" \
+    -theme ~/.config/rofi/glass.rasi)"
+
+case "$OPTION" in
+    *Eco)      PROFILE="power-saver" ;;
+    *Balanced) PROFILE="balanced" ;;
+    *Gaming)   PROFILE="performance" ;;
+    *) exit 0 ;;
+esac
+
+if powerprofilesctl set "$PROFILE"; then
+    notify-send "FiberDOTS Performance" \
+        "Perfil activado: $PROFILE"
+else
+    notify-send "FiberDOTS Performance" \
+        "No se pudo cambiar el perfil"
+fi

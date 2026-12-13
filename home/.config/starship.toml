@@ -1,55 +1,69 @@
 add_newline = true
 
+palette = "migueos"
+
 format = """
-[](#C52C3B)\
+[](accent)\
 $os\
 $username\
-[](bg:#3A1117 fg:#C52C3B)\
+[](bg:surface fg:accent)\
 $directory\
-[](fg:#3A1117 bg:#1A0B0E)\
+[](fg:surface bg:background)\
 $git_branch\
 $git_status\
-[](fg:#1A0B0E)\
+[](fg:background)\
 $fill\
 $cmd_duration\
 $line_break\
-$character
+$character\
 """
+
+[palettes.migueos]
+accent = "#a7bcc9"
+surface = "#405563"
+background = "#263844"
+foreground = "#e7eef2"
+secondary = "#7895a8"
+on_accent = "#263844"
+error = "#ff6070"
 
 [os]
 disabled = false
-style = "bg:#C52C3B fg:#090607"
+style = "bg:accent fg:on_accent"
 format = "[$symbol ]($style)"
 
 [os.symbols]
+CachyOS = "◆"
 Arch = "󰣇"
+Unknown = "◆"
 
 [username]
 show_always = true
-style_user = "bg:#C52C3B fg:#090607 bold"
+style_user = "bg:accent fg:on_accent bold"
+style_root = "bg:accent fg:on_accent bold"
 format = "[$user ]($style)"
 
 [directory]
-style = "bg:#3A1117 fg:#E8D5D0 bold"
+style = "bg:surface fg:foreground bold"
 format = "[ $path ]($style)"
 truncation_length = 3
 
 [git_branch]
 symbol = " "
-style = "bg:#1A0B0E fg:#F04A59"
+style = "bg:background fg:accent"
 format = "[ $symbol$branch ]($style)"
 
 [git_status]
-style = "bg:#1A0B0E fg:#E8D5D0"
+style = "bg:background fg:foreground"
 format = "[$all_status$ahead_behind ]($style)"
 
 [cmd_duration]
 min_time = 500
-format = "[󱎫 $duration](fg:#A68A88)"
+format = "[󱎫 $duration](fg:secondary)"
 
 [fill]
 symbol = " "
 
 [character]
-success_symbol = "[❯](bold #F04A59)"
-error_symbol = "[❯](bold #ff4050)"
+success_symbol = "[❯](bold accent)"
+error_symbol = "[❯](bold error)"

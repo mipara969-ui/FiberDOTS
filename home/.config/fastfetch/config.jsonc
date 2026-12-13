@@ -1,0 +1,103 @@
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+
+    "logo": {
+        "type": "file",
+        "source": "~/.config/fastfetch/migueos.txt",
+        "color": {
+            "1": "#a7bcc9"
+        },
+        "padding": {
+            "top": 1,
+            "left": 2,
+            "right": 4
+        }
+    },
+
+    "display": {
+        "separator": "  →  ",
+        "color": {
+            "keys": "#a7bcc9",
+            "title": "#a7bcc9"
+        }
+    },
+
+    "modules": [
+        {
+            "type": "custom",
+            "format": "M I G U E O S   /   2 . 0"
+        },
+        {
+            "type": "custom",
+            "format": "Powered by CachyOS"
+        },
+        "separator",
+        {
+            "type": "os",
+            "key": "󰣇 OS"
+        },
+        {
+            "type": "kernel",
+            "key": "󰒋 Kernel"
+        },
+        {
+            "type": "host",
+            "key": "󰌢 Host"
+        },
+        {
+            "type": "cpu",
+            "key": "󰻠 CPU"
+        },
+        {
+            "type": "gpu",
+            "key": "󰍛 GPU"
+        },
+        {
+            "type": "memory",
+            "key": "󰑭 RAM"
+        },
+        {
+            "type": "swap",
+            "key": "󰾴 Swap"
+        },
+        {
+            "type": "disk",
+            "key": "󰋊 Disk",
+            "folders": "/"
+        },
+        "separator",
+        {
+            "type": "wm",
+            "key": "󰖲 WM"
+        },
+        {
+            "type": "shell",
+            "key": "󰆍 Shell"
+        },
+        {
+            "type": "terminal",
+            "key": "󰆍 Terminal"
+        },
+        {
+            "type": "display",
+            "key": "󰍹 Display"
+        },
+        {
+            "type": "battery",
+            "key": "󰁹 Battery"
+        },
+        {
+            "type": "uptime",
+            "key": "󰅐 Uptime"
+        },
+        {
+            "type": "packages",
+            "key": "󰏖 Packages"
+        },
+        "break",
+        {
+            "type": "colors",
+            "symbol": "circle"
+        }
+    ]
+}

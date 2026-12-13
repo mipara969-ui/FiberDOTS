@@ -1,35 +1,56 @@
-# MigueOS
+# FiberDOTS
 
-Mi configuración personal de Arch Linux + Hyprland.
+> Connected by Design.
 
-## Stack
+A minimalist, transparent and dynamic Hyprland desktop
+configuration built on CachyOS.
 
-- Arch Linux
-- Hyprland
-- Waybar
-- Rofi
-- Kitty
-- SwayNC
-- SwayOSD
-- Hyprlock
-- Hypridle
-- Zsh + Starship
-- Thunar
-- SDDM personalizado
+## Features
 
-## Tema
+- Hyprland Lua configuration
+- Glass UI and dynamic transparency
+- Dynamic wallpaper-based colors with Matugen
+- Custom Waybar
+- Quickshell desktop widgets
+- Desktop clock
+- MPRIS music player
+- CAVA audio visualizer
+- Synchronized lyrics
+- Control center
+- Wallpaper gallery
+- Custom Hyprlock and SDDM
+- Kitty, Zsh and Starship
+- Custom Fastfetch
+- Automatic Gaming Mode
+- Energy profiles
+- GTK and Qt dark mode
 
-Cyberpunk rojo / negro basado en:
+## Keyboard shortcuts
 
-`kernel-girl.png`
+| Shortcut | Action |
+|---|---|
+| Super + Enter | Terminal |
+| Super + Space | Application launcher |
+| Super + W | Wallpaper gallery |
+| Super + A | Control center |
+| Super + Shift + G | Gaming Mode |
+| Super + L | Lock screen |
+| Super + N | Notifications |
+| Super + V | Clipboard |
 
-## Atajos principales
+## Status
 
-- Super + Enter — Terminal
-- Super + Space — Aplicaciones
-- Super + E — Archivos
-- Super + N — Notificaciones
-- Super + V — Portapapeles
-- Super + L — Bloquear
-- Super + M — MigueOS Menu
-- Super + Shift + E — Energía
+Development preview.
+
+The legacy installer is not yet compatible with all
+FiberDOTS components. Do not run it.
+
+## Base
+
+CachyOS / Arch Linux
+Hyprland
+Wayland
+
+## Author
+
+Miguel Garcia

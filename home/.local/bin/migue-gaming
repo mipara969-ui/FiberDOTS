@@ -1,0 +1,100 @@
+#!/usr/bin/env bash
+set -e
+
+MODULE="$HOME/.config/hypr/modules/gaming.lua"
+STATE="$HOME/.cache/migueos/gaming"
+QS_PATTERN='(^|/)quickshell -c migueos($| )'
+
+mkdir -p "$STATE"
+
+enable_gaming() {
+    if grep -q 'Gaming Mode enabled' "$MODULE"; then
+        return 0
+    fi
+
+    powerprofilesctl get > "$STATE/previous-profile"
+
+    powerprofilesctl set performance
+
+    cat > "$MODULE" <<'LUA'
+-- Gaming Mode enabled
+
+hl.config({
+    animations = {
+        enabled = false,
+    },
+
+    decoration = {
+        rounding = 0,
+        active_opacity = 1.0,
+        inactive_opacity = 1.0,
+
+        blur = {
+            enabled = false,
+        },
+
+        shadow = {
+            enabled = false,
+        },
+    },
+})
+LUA
+
+    hyprctl reload
+
+    if pgrep -f "$QS_PATTERN" >/dev/null; then
+        touch "$STATE/restore-quickshell"
+        pkill -TERM -f "$QS_PATTERN" || true
+    fi
+
+    notify-send "FiberDOTS Gaming" \
+        "Gaming Mode activado"
+}
+
+disable_gaming() {
+    echo '-- Gaming Mode disabled' > "$MODULE"
+
+    hyprctl reload
+
+    if [ -f "$STATE/previous-profile" ]; then
+        powerprofilesctl set \
+            "$(cat "$STATE/previous-profile")"
+
+        rm -f "$STATE/previous-profile"
+    fi
+
+    if [ -f "$STATE/restore-quickshell" ]; then
+        if ! pgrep -f "$QS_PATTERN" >/dev/null; then
+            nohup quickshell -c migueos \
+                > /tmp/migueos-shell.log 2>&1 &
+        fi
+
+        rm -f "$STATE/restore-quickshell"
+    fi
+
+    notify-send "FiberDOTS Gaming" \
+        "Desktop Mode restaurado"
+}
+
+case "${1:-toggle}" in
+    on)
+        enable_gaming
+        ;;
+    off)
+        disable_gaming
+        ;;
+    status)
+        if grep -q 'Gaming Mode enabled' "$MODULE"; then
+            echo "Gaming"
+        else
+            echo "Desktop"
+        fi
+        ;;
+    toggle)
+        if grep -q 'Gaming Mode enabled' "$MODULE"; then
+            disable_gaming
+        else
+            enable_gaming
+        fi
+        ;;
+esac

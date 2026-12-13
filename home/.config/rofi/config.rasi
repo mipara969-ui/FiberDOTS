@@ -1,79 +1,8 @@
 configuration {
     modi: "drun,run,window";
     show-icons: true;
-    display-drun: "Apps";
-    display-run: "Run";
-    display-window: "Windows";
+    display-drun: "󰍉";
     drun-display-format: "{name}";
-    font: "JetBrainsMono Nerd Font 11";
 }
 
-* {
-    bg:         #090607EE;
-    bg-alt:     #16090CDD;
-    fg:         #E8D5D0;
-    fg-muted:   #9C7C80;
-    red:        #C52C3B;
-    red-bright: #F04A59;
-}
-
-window {
-    width: 42%;
-    border: 2px;
-    border-color: @red;
-    border-radius: 16px;
-    background-color: @bg;
-}
-
-mainbox {
-    padding: 16px;
-    spacing: 12px;
-    background-color: transparent;
-}
-
-inputbar {
-    padding: 10px 12px;
-    spacing: 8px;
-    border-radius: 10px;
-    background-color: @bg-alt;
-    text-color: @fg;
-}
-
-prompt {
-    text-color: @red-bright;
-}
-
-entry {
-    placeholder: "Buscar...";
-    placeholder-color: @fg-muted;
-    text-color: @fg;
-}
-
-listview {
-    lines: 7;
-    columns: 1;
-    spacing: 5px;
-    background-color: transparent;
-    scrollbar: false;
-}
-
-element {
-    padding: 9px;
-    border-radius: 9px;
-    background-color: transparent;
-    text-color: @fg;
-}
-
-element selected {
-    background-color: @red;
-    text-color: #FFFFFF;
-}
-
-element-icon {
-    size: 26px;
-    margin: 0 10px 0 0;
-}
-
-element-text {
-    vertical-align: 0.5;
-}
+@theme "glass"

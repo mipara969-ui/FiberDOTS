@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+
+import subprocess
+import json
+import re
+import sys
+import os
+from pathlib import Path
+
+os.environ["LC_ALL"] = "C"
+
+
+def run(*args):
+    try:
+        return subprocess.check_output(
+            args,
+            text=True,
+            stderr=subprocess.DEVNULL,
+            timeout=3
+        ).strip()
+    except Exception:
+        return ""
+
+
+def status():
+    audio = run("wpctl", "get-volume", "@DEFAULT_AUDIO_SINK@")
+    match = re.search(r"Volume:\s*([\d.]+)", audio)
+
+    volume = round(float(match[1]) * 100) if match else 0
+
+    brightness = run("brightnessctl", "-m").split(",")
+    brightness = next(
+        (int(x[:-1]) for x in brightness
+         if x.endswith("%") and x[:-1].isdigit()),
+        0
+    )
+
+    batteries = list(
+        Path("/sys/class/power_supply").glob("BAT*/capacity")
+    )
+
+    battery = (
+        batteries[0].read_text().strip() + "%"
+        if batteries else "--"
+    )
+
+    print(json.dumps({
+        "wifi": run("nmcli", "radio", "wifi") == "enabled",
+        "bluetooth": bool(re.search(
+            r"Powered:\s+yes",
+            run("bluetoothctl", "show")
+        )),
+        "dnd": run("swaync-client", "-D").lower() == "true",
+        "volume": min(100, volume),
+        "muted": "[MUTED]" in audio,
+        "brightness": brightness,
+        "battery": battery,
+        "profile": run("powerprofilesctl", "get")
+    }))
+
+
+action = sys.argv[1] if len(sys.argv) > 1 else "status"
+value = sys.argv[2] if len(sys.argv) > 2 else ""
+
+if action == "status":
+    status()
+
+elif action == "wifi":
+    run("nmcli", "radio", "wifi", value)
+
+elif action == "bluetooth":
+    run("bluetoothctl", "power", value)
+
+elif action == "dnd":
+    run("swaync-client", "-d")
+
+elif action == "volume":
+    value = max(0, min(100, int(value)))
+    run("wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", f"{value}%")
+
+elif action == "mute":
+    run("wpctl", "set-mute", "@DEFAULT_AUDIO_SINK@", "toggle")
+
+elif action == "brightness":
+    value = max(5, min(100, int(value)))
+    run("brightnessctl", "set", f"{value}%")
+
+elif action == "profile":
+    current = run("powerprofilesctl", "get")
+    target = "balanced" if current == "power-saver" else "power-saver"
+    run("powerprofilesctl", "set", target)

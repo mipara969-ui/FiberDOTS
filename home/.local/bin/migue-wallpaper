@@ -1,0 +1,93 @@
+#!/usr/bin/env bash
+
+set -e
+
+DIR="$HOME/Pictures/Wallpapers"
+STATE="$HOME/.config/migueos"
+
+mkdir -p "$DIR" "$STATE"
+
+if [[ $# -gt 0 ]]; then
+    WALL="$1"
+else
+    SELECTED=$(find "$DIR" -type f \
+        \( -iname '*.jpg' \
+        -o -iname '*.jpeg' \
+        -o -iname '*.png' \
+        -o -iname '*.webp' \) \
+        -printf '%P\n' |
+        sort |
+        rofi -dmenu -i -p "Wallpaper") || exit 0
+
+    [[ -n "$SELECTED" ]] || exit 0
+
+    WALL="$DIR/$SELECTED"
+fi
+
+[[ -f "$WALL" ]] || {
+    notify-send "FiberDOTS" "Wallpaper no encontrado"
+    exit 1
+}
+
+WALL=$(realpath "$WALL")
+
+# Detectar monitores activos
+mapfile -t MONITORS < <(
+    hyprctl monitors -j |
+    python3 -c '
+import sys, json
+for m in json.load(sys.stdin):
+    print(m["name"])
+'
+)
+
+# Guardar configuración original
+if [[ -f "$HOME/.config/hypr/hyprpaper.conf" ]]; then
+    cp -n "$HOME/.config/hypr/hyprpaper.conf" \
+          "$HOME/.config/hypr/hyprpaper.conf.original" \
+          2>/dev/null || true
+fi
+
+# Aplicar wallpaper
+for MON in "${MONITORS[@]}"; do
+    hyprctl hyprpaper wallpaper "$MON,$WALL,cover"
+done
+
+# Guardar wallpaper para futuros arranques
+cat > "$HOME/.config/hypr/hyprpaper.conf" <<CONF
+ipc = true
+splash = false
+
+wallpaper {
+    monitor =
+    path = $WALL
+    fit_mode = cover
+}
+CONF
+
+printf '%s\n' "$WALL" > "$STATE/current-wallpaper"
+
+# Generar y aplicar colores
+matugen -c "$HOME/.config/matugen/migueos.toml" \
+    image "$WALL" -m dark
+
+"$HOME/.local/bin/migue-colors"
+
+# Actualizar interfaz
+hyprctl reload
+
+pkill -SIGUSR2 -x waybar || true
+pkill -SIGUSR1 -x kitty || true
+
+swaync-client -rs || true
+
+pkill -x swayosd-server || true
+
+nohup swayosd-server \
+    --style "$HOME/.config/swayosd/style.css" \
+    --top-margin 0.82 \
+    >/tmp/migueos-osd.log 2>&1 &
+
+notify-send "FiberDOTS" "Wallpaper y colores actualizados"
+
+"$HOME/.local/bin/migue-starship"

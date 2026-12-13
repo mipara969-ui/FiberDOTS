@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+
+if [ "$#" -eq 0 ]; then
+    echo "Uso: migue-play <juego> [argumentos]"
+    exit 1
+fi
+
+GAMING="$HOME/.local/bin/migue-gaming"
+PREVIOUS="$("$GAMING" status)"
+RESTORE=0
+
+cleanup() {
+    if [ "$RESTORE" -eq 1 ]; then
+        "$GAMING" off
+        RESTORE=0
+    fi
+}
+
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+if [ "$PREVIOUS" != "Gaming" ]; then
+    RESTORE=1
+    "$GAMING" on || exit 1
+fi
+
+gamemoderun mangohud "$@"

@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+
+import json
+import re
+from pathlib import Path
+
+home = Path.home()
+
+colors_file = home / ".config/migueos/colors.json"
+config_file = home / ".config/starship.toml"
+
+if not colors_file.exists():
+    raise SystemExit(0)
+
+colors = json.loads(colors_file.read_text())
+
+def contrast(color):
+    h = color.lstrip("#")
+    rgb = [int(h[i:i+2], 16) / 255 for i in (0, 2, 4)]
+    rgb = [
+        c / 12.92 if c <= 0.04045
+        else ((c + 0.055) / 1.055) ** 2.4
+        for c in rgb
+    ]
+    luminance = sum(
+        c * w for c, w in zip(rgb, [0.2126, 0.7152, 0.0722])
+    )
+    return "#101820" if luminance > 0.179 else "#f1f5f9"
+
+palette = {
+    "accent": colors["accent"],
+    "surface": colors["muted"],
+    "background": colors["background"],
+    "foreground": contrast(colors["muted"]),
+    "secondary": colors["secondary"],
+    "on_accent": contrast(colors["accent"]),
+    "error": "#ff6070"
+}
+
+text = config_file.read_text()
+
+section = "[palettes.migueos]\n" + "\n".join(
+    f'{key} = "{value}"'
+    for key, value in palette.items()
+)
+
+text = re.sub(
+    r"(?ms)^\[palettes\.migueos\]\n.*?(?=^\[|\Z)",
+    section + "\n\n",
+    text
+)
+
+config_file.write_text(text)

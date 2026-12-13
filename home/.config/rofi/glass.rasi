@@ -1,0 +1,64 @@
+* {
+    font: "Inter 12";
+    background-color: transparent;
+    text-color: #eae9c7;
+    border-color: #eae9c740;
+}
+
+window {
+    location: center;
+    width: 480px;
+    border: 1px;
+    border-radius: 18px;
+    background-color: #171b1766;
+}
+
+mainbox {
+    padding: 20px;
+    spacing: 14px;
+}
+
+inputbar {
+    children: [prompt, entry];
+    background-color: #ffffff0d;
+    border-radius: 10px;
+    padding: 12px;
+    spacing: 10px;
+}
+
+prompt {
+    text-color: #bdc9a3;
+}
+
+entry {
+    placeholder: "Buscar...";
+    placeholder-color: #899578;
+}
+
+listview {
+    lines: 7;
+    columns: 1;
+    spacing: 5px;
+    scrollbar: false;
+    fixed-height: false;
+}
+
+element {
+    padding: 10px;
+    spacing: 12px;
+    border-radius: 10px;
+}
+
+element selected {
+    background-color: #bdc9a330;
+    text-color: #ffffff;
+}
+
+element-icon {
+    size: 26px;
+}
+
+element-text {
+    vertical-align: 0.5;
+    text-color: inherit;
+}

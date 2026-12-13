@@ -1,4 +1,10 @@
 {
+  "custom/control": {
+    "format": "󰒓",
+    "tooltip-format": "Centro de control",
+    "on-click": "quickshell ipc -c migueos call controlCenter toggle"
+  },
+
   "layer": "top",
   "position": "top",
   "height": 36,
@@ -14,6 +20,7 @@
   ],
 
   "modules-right": [
+    "custom/control",
     "network",
     "bluetooth",
     "pulseaudio",
@@ -24,7 +31,7 @@
   ],
 
   "custom/arch": {
-    "format": "󰣇",
+    "format": " ",
     "tooltip": false
   },
 

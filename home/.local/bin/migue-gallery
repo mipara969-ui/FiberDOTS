@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+
+from pathlib import Path
+import subprocess
+import sys
+
+home = Path.home()
+folder = home / "Pictures/Wallpapers"
+
+folder.mkdir(parents=True, exist_ok=True)
+
+extensions = {".jpg", ".jpeg", ".png", ".webp"}
+
+images = sorted(
+    p for p in folder.rglob("*")
+    if p.is_file() and p.suffix.lower() in extensions
+)
+
+if not images:
+    subprocess.run([
+        "notify-send",
+        "FiberDOTS",
+        "No hay wallpapers en la galería"
+    ])
+    sys.exit(0)
+
+entries = []
+
+for image in images:
+    name = str(image.relative_to(folder))
+
+    entries.append(
+        name + "\0icon\x1f" + str(image) + "\n"
+    )
+
+result = subprocess.run(
+    [
+        "rofi",
+        "-dmenu",
+        "-i",
+        "-show-icons",
+        "-no-custom",
+        "-format", "i",
+        "-p", "Wallpapers",
+        "-theme",
+        str(home / ".config/rofi/wallpapers.rasi")
+    ],
+    input="".join(entries),
+    text=True,
+    stdout=subprocess.PIPE
+)
+
+if result.returncode != 0:
+    sys.exit(0)
+
+try:
+    index = int(result.stdout.strip())
+
+    if not 0 <= index < len(images):
+        sys.exit(0)
+
+    subprocess.run([
+        str(home / ".local/bin/migue-wallpaper"),
+        str(images[index])
+    ], check=True)
+
+except (ValueError, IndexError):
+    sys.exit(0)

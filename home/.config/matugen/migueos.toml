@@ -1,0 +1,8 @@
+[config]
+
+[config.wallpaper]
+set = false
+
+[templates.migueos]
+input_path = "~/.config/matugen/templates/migueos.json"
+output_path = "~/.config/migueos/colors.json"

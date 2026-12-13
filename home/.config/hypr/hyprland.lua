@@ -36,8 +36,8 @@ hl.monitor({
 
 -- Set programs that you use
 local terminal    = "kitty"
-local fileManager = "dolphin"
-local menu        = "hyprlauncher"
+local fileManager = "thunar"
+local menu        = "rofi -show drun"
 
 
 -------------------
@@ -266,7 +266,7 @@ local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 hl.bind(mainMod .. " + U", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mainMod .. " + F", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
@@ -402,7 +402,7 @@ hl.window_rule({
 local terminal = "kitty"
 
 hl.bind("SUPER + RETURN", hl.dsp.exec_cmd(terminal))
-hl.bind("SUPER + L", hl.dsp.exec_cmd("hyprlock"))
+hl.bind("SUPER + L", hl.dsp.exec_cmd("/home/miguegar/.local/bin/migue-lock"))
 hl.bind("SUPER + SHIFT + E", hl.dsp.exec_cmd("~/.local/bin/powermenu"))
 hl.bind("SUPER + N", hl.dsp.exec_cmd("swaync-client -t"))
 hl.bind(
@@ -587,3 +587,18 @@ hl.animation({
     bezier = "migueEase",
     style = "fade",
 })
+
+require("modules.glass")
+
+require("modules.layers")
+
+require("modules.widgets")
+
+require("modules.desktop")
+
+require("modules.wallpaper")
+
+require("modules.control")
+require("modules.gaming")
+require("modules.gaming-bind")
+hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")

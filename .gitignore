@@ -13,3 +13,16 @@ credentials*
 secrets*
 .env
 .env.*
+
+# FiberDOTS
+*.pre-*
+*.backup
+*.bak
+*.log
+*.tmp
+__pycache__/
+.cache/
+.env
+.env.*
+*.pem
+*.key
