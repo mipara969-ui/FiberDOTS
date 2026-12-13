@@ -53,4 +53,4 @@ Wayland
 
 ## Author
 
-Miguel Garcia
+MiguegAr
