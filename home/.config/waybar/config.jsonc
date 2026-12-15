@@ -118,6 +118,6 @@
   "custom/power": {
     "format": "󰐥",
     "tooltip": false,
-    "on-click": "/home/miguegar/.local/bin/powermenu"
+    "on-click": "~/.local/bin/powermenu"
   }
 }

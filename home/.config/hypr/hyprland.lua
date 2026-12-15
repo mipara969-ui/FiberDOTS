@@ -402,16 +402,16 @@ hl.window_rule({
 local terminal = "kitty"
 
 hl.bind("SUPER + RETURN", hl.dsp.exec_cmd(terminal))
-hl.bind("SUPER + L", hl.dsp.exec_cmd("/home/miguegar/.local/bin/migue-lock"))
+hl.bind("SUPER + L", hl.dsp.exec_cmd("~/.local/bin/migue-lock"))
 hl.bind("SUPER + SHIFT + E", hl.dsp.exec_cmd("~/.local/bin/powermenu"))
 hl.bind("SUPER + N", hl.dsp.exec_cmd("swaync-client -t"))
 hl.bind(
     "SUPER + SLASH",
-    hl.dsp.exec_cmd("/home/miguegar/.local/bin/migue-shortcuts")
+    hl.dsp.exec_cmd("~/.local/bin/migue-shortcuts")
 )
 hl.bind(
     "SUPER + M",
-    hl.dsp.exec_cmd("/home/miguegar/.local/bin/migue-menu")
+    hl.dsp.exec_cmd("~/.local/bin/migue-menu")
 )
 hl.bind(
     "SUPER + V",
@@ -438,7 +438,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("swaync")
     hl.exec_cmd("wl-paste --watch cliphist store")
     hl.exec_cmd("hypridle")
-    hl.exec_cmd("swayosd-server --style /home/miguegar/.config/swayosd/style.css --top-margin 0.82")
+    hl.exec_cmd("swayosd-server --style ~/.config/swayosd/style.css --top-margin 0.82")
 end)
 
 hl.config({

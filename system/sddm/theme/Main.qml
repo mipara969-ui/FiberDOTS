@@ -1,228 +1,397 @@
-import QtQuick 2.15
-import QtQuick.Controls 2.15
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
 
 Rectangle {
     id: root
 
-    width: 1920
-    height: 1080
-    color: "#090607"
+    width: 1366
+    height: 768
+    color: "#202b34"
+
+    property color foreground: "#e7eef2"
+    property color secondary: "#a7bcc9"
+    property color accent: "#a7bcc9"
+
+    property date currentTime: new Date()
+    property bool authenticating: false
+
+    function login() {
+        if (authenticating || username.text.length === 0)
+            return
+
+        authenticating = true
+        message.text = "Iniciando sesión..."
+
+        sddm.login(
+            username.text,
+            password.text,
+            sessions.currentIndex
+        )
+    }
+
+    Timer {
+        interval: 1000
+        running: true
+        repeat: true
+        onTriggered: root.currentTime = new Date()
+    }
 
     Image {
         anchors.fill: parent
-        source: "background.png"
+        source: config.background || "wallpaper"
         fillMode: Image.PreserveAspectCrop
+        smooth: true
         asynchronous: true
     }
 
     Rectangle {
         anchors.fill: parent
-        color: "#55000000"
+        color: "#350e1820"
     }
 
+    // Identidad superior
+
+    Text {
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.margins: 38
+
+        text: "M I G U E O S   /   2 . 0"
+        color: root.foreground
+        font.family: "Inter"
+        font.pixelSize: 13
+        font.weight: Font.Medium
+    }
+
+    // Reloj y fecha
+
+    Column {
+        anchors.left: parent.left
+        anchors.leftMargin: 85
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: 6
+
+        Text {
+            text: Qt.formatTime(root.currentTime, "HH:mm")
+            color: root.foreground
+            font.family: "Inter"
+            font.pixelSize: 125
+            font.weight: Font.Light
+            font.letterSpacing: -7
+        }
+
+        Text {
+            text: root.currentTime.toLocaleDateString(
+                Qt.locale("es_ES"),
+                "dddd, d 'de' MMMM"
+            ).toUpperCase()
+
+            color: root.foreground
+            font.family: "Inter"
+            font.pixelSize: 15
+            font.letterSpacing: 2
+        }
+
+        Rectangle {
+            width: 65
+            height: 2
+            radius: 1
+            color: root.accent
+        }
+    }
+
+    // Panel de autenticación
+
     Rectangle {
-        width: 390
-        height: 390
+        id: panel
 
-        anchors.centerIn: parent
+        width: 350
+        height: 425
+        radius: 24
 
-        radius: 22
+        anchors.right: parent.right
+        anchors.rightMargin: 85
+        anchors.verticalCenter: parent.verticalCenter
 
-        color: "#E6090607"
-
+        color: "#d9202b34"
         border.width: 1
-        border.color: "#C52C3B"
+        border.color: "#55a7bcc9"
 
-        Column {
+        opacity: 0
+
+        Component.onCompleted: opacity = 1
+
+        Behavior on opacity {
+            NumberAnimation {
+                duration: 650
+                easing.type: Easing.OutCubic
+            }
+        }
+
+        ColumnLayout {
             anchors.fill: parent
-            anchors.margins: 34
+            anchors.margins: 28
+            spacing: 12
 
-            spacing: 18
+            Rectangle {
+                Layout.alignment: Qt.AlignHCenter
 
-            Text {
-                anchors.horizontalCenter: parent.horizontalCenter
+                width: 65
+                height: 65
+                radius: 33
+                color: "#557895a8"
 
-                text: "󰣇  MigueOS"
+                Text {
+                    anchors.centerIn: parent
 
-                color: "#F04A59"
-
-                font.family: "JetBrainsMono Nerd Font"
-                font.pixelSize: 28
-                font.bold: true
+                    text: "󰀄"
+                    font.family: "JetBrainsMono Nerd Font"
+                    font.pixelSize: 34
+                    color: root.foreground
+                }
             }
 
             Text {
-                anchors.horizontalCenter: parent.horizontalCenter
+                Layout.alignment: Qt.AlignHCenter
 
-                text: "Arch Linux"
-
-                color: "#A68A88"
-
-                font.family: "JetBrainsMono Nerd Font"
-                font.pixelSize: 13
+                text: "Bienvenido"
+                font.family: "Inter"
+                font.pixelSize: 24
+                font.weight: Font.DemiBold
+                color: root.foreground
             }
 
-            Item {
-                width: 1
-                height: 10
+            Text {
+                Layout.alignment: Qt.AlignHCenter
+
+                text: "Tu espacio. Tus reglas."
+                font.family: "Inter"
+                font.pixelSize: 12
+                color: root.secondary
             }
 
-            TextField {
+            GlassInput {
                 id: username
 
-                width: parent.width
-                height: 48
-
-                text: "miguegar"
-
+                Layout.fillWidth: true
+                text: userModel.lastUser || ""
                 placeholderText: "Usuario"
 
-                color: "#E8D5D0"
-
-                font.family: "JetBrainsMono Nerd Font"
-
-                background: Rectangle {
-                    radius: 10
-                    color: "#CC16090C"
-
-                    border.width: username.activeFocus ? 2 : 1
-                    border.color: username.activeFocus
-                        ? "#F04A59"
-                        : "#512229"
-                }
+                onAccepted: password.forceActiveFocus()
             }
 
-            TextField {
+            GlassInput {
                 id: password
 
-                width: parent.width
-                height: 48
-
+                Layout.fillWidth: true
                 placeholderText: "Contraseña"
-
                 echoMode: TextInput.Password
 
-                color: "#E8D5D0"
+                enabled: !root.authenticating
+                onAccepted: root.login()
 
-                font.family: "JetBrainsMono Nerd Font"
-
-                background: Rectangle {
-                    radius: 10
-                    color: "#CC16090C"
-
-                    border.width: password.activeFocus ? 2 : 1
-                    border.color: password.activeFocus
-                        ? "#F04A59"
-                        : "#512229"
+                Component.onCompleted: {
+                    if (username.text.length > 0)
+                        forceActiveFocus()
+                    else
+                        username.forceActiveFocus()
                 }
-
-                onAccepted: loginButton.clicked()
             }
 
             ComboBox {
-                id: session
+                id: sessions
 
-                width: parent.width
-                height: 42
+                Layout.fillWidth: true
+                Layout.preferredHeight: 38
 
                 model: sessionModel
                 textRole: "name"
+                currentIndex: sessionModel.lastIndex >= 0
+                    ? sessionModel.lastIndex : 0
 
-                currentIndex: sessionModel.lastIndex
-
-                font.family: "JetBrainsMono Nerd Font"
+                font.family: "Inter"
+                font.pixelSize: 12
 
                 background: Rectangle {
-                    radius: 10
-                    color: "#CC16090C"
-
-                    border.width: 1
-                    border.color: "#512229"
+                    radius: 9
+                    color: "#20ffffff"
+                    border.color: "#30a7bcc9"
                 }
-            }
 
-            Text {
-                id: errorMessage
-
-                anchors.horizontalCenter: parent.horizontalCenter
-
-                text: ""
-
-                color: "#F04A59"
-
-                font.family: "JetBrainsMono Nerd Font"
-                font.pixelSize: 12
+                contentItem: Text {
+                    leftPadding: 12
+                    rightPadding: 25
+                    text: sessions.displayText
+                    color: root.foreground
+                    verticalAlignment: Text.AlignVCenter
+                    elide: Text.ElideRight
+                    font: sessions.font
+                }
             }
 
             Button {
                 id: loginButton
 
-                width: parent.width
-                height: 48
+                Layout.fillWidth: true
+                Layout.preferredHeight: 43
 
-                text: "Entrar"
+                text: root.authenticating
+                    ? "Conectando..."
+                    : "Iniciar sesión"
 
-                font.family: "JetBrainsMono Nerd Font"
-                font.bold: true
+                enabled: !root.authenticating
+
+                onClicked: root.login()
+
+                background: Rectangle {
+                    radius: 12
+
+                    color: loginButton.down
+                        ? "#7895a8"
+                        : loginButton.hovered
+                        ? "#c6d5df"
+                        : root.accent
+
+                    Behavior on color {
+                        ColorAnimation { duration: 150 }
+                    }
+                }
 
                 contentItem: Text {
                     text: loginButton.text
-
-                    color: "#FFFFFF"
-
+                    color: "#263844"
+                    font.family: "Inter"
+                    font.pixelSize: 13
+                    font.weight: Font.DemiBold
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
-
-                    font: loginButton.font
-                }
-
-                background: Rectangle {
-                    radius: 10
-
-                    color: loginButton.hovered
-                        ? "#F04A59"
-                        : "#C52C3B"
-                }
-
-                onClicked: {
-                    errorMessage.text = ""
-
-                    sddm.login(
-                        username.text,
-                        password.text,
-                        session.currentIndex
-                    )
                 }
             }
+
+            Text {
+                id: message
+
+                Layout.fillWidth: true
+                Layout.preferredHeight: 20
+
+                text: ""
+                color: root.secondary
+                font.family: "Inter"
+                font.pixelSize: 11
+                horizontalAlignment: Text.AlignHCenter
+            }
         }
-    }
-
-    Text {
-        anchors.bottom: parent.bottom
-        anchors.horizontalCenter: parent.horizontalCenter
-
-        anchors.bottomMargin: 20
-
-        text: "MigueOS • Arch Linux • Hyprland"
-
-        color: "#A68A88"
-
-        font.family: "JetBrainsMono Nerd Font"
-        font.pixelSize: 11
     }
 
     Connections {
         target: sddm
 
         function onLoginFailed() {
-            errorMessage.text = "Contraseña incorrecta"
-
-            password.text = ""
+            root.authenticating = false
+            message.text = "Usuario o contraseña incorrectos"
+            password.clear()
             password.forceActiveFocus()
+        }
+
+        function onLoginSucceeded() {
+            message.text = "Bienvenido a FiberDOTS"
         }
     }
 
-    Component.onCompleted: {
-        password.forceActiveFocus()
+    // Identidad inferior
+
+    Text {
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        anchors.margins: 38
+
+        text: "POWERED BY CACHYOS"
+        color: root.foreground
+        font.family: "Inter"
+        font.pixelSize: 10
+        font.letterSpacing: 2
+    }
+
+    // Controles de energía
+
+    Row {
+        anchors.bottom: parent.bottom
+        anchors.right: parent.right
+        anchors.margins: 30
+        spacing: 10
+
+        PowerButton {
+            glyph: "󰜉"
+            visible: sddm.canReboot
+            onClicked: sddm.reboot()
+        }
+
+        PowerButton {
+            glyph: "󰐥"
+            visible: sddm.canPowerOff
+            onClicked: sddm.powerOff()
+        }
+    }
+
+    component GlassInput: TextField {
+        id: field
+
+        Layout.preferredHeight: 43
+
+        color: root.foreground
+        placeholderTextColor: root.secondary
+        selectionColor: "#557895a8"
+
+        font.family: "Inter"
+        font.pixelSize: 13
+        leftPadding: 14
+        rightPadding: 14
+
+        background: Rectangle {
+            radius: 11
+            color: "#18ffffff"
+
+            border.width: 1
+            border.color: field.activeFocus
+                ? root.accent
+                : "#30a7bcc9"
+
+            Behavior on border.color {
+                ColorAnimation { duration: 180 }
+            }
+        }
+    }
+
+    component PowerButton: Rectangle {
+        id: power
+
+        property string glyph: ""
+        signal clicked()
+
+        width: 42
+        height: 42
+        radius: 21
+
+        color: mouse.containsMouse
+            ? "#557895a8"
+            : "#88202b34"
+
+        Text {
+            anchors.centerIn: parent
+            text: power.glyph
+            color: root.foreground
+            font.family: "JetBrainsMono Nerd Font"
+            font.pixelSize: 20
+        }
+
+        MouseArea {
+            id: mouse
+
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onClicked: power.clicked()
+        }
     }
 }

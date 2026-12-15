@@ -263,7 +263,7 @@ tooltip {
 /* FiberDOTS - CachyOS */
 
 #custom-arch {
-    background-image: url("/home/miguegar/.config/waybar/icons/cachyos.svg");
+    background-image: url("icons/cachyos.svg");
     background-repeat: no-repeat;
     background-position: center;
     background-size: 22px 22px;

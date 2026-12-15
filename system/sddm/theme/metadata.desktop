@@ -1,11 +1,11 @@
 [SddmGreeterTheme]
-Name=MigueOS
-Description=MigueOS Cyberpunk Login Theme
-Author=Migue
-License=GPL-3.0
+Name=FiberDOTS
+Description=FiberDOTS Glass Login Experience
+Author=Miguel Garcia
 Type=sddm-theme
-Version=1.0
+Version=2.0
 MainScript=Main.qml
-Theme-Id=migueos
+ConfigFile=theme.conf
+Theme-Id=fiberdots
 Theme-API=2.0
 QtVersion=6

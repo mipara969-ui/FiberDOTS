@@ -3,14 +3,14 @@
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-BACKUP="$HOME/.migueos-backup-$(date +%Y%m%d-%H%M%S)"
+BACKUP="$HOME/.fiberdots-backup-$(date +%Y%m%d-%H%M%S)"
 
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 NC='\033[0m'
 
 echo
-echo "󰣇 MigueOS Installer"
+echo "󰣇 FiberDOTS Installer"
 echo "===================="
 echo
 
@@ -22,7 +22,7 @@ fi
 echo "[1/8] Actualizando sistema..."
 sudo pacman -Syu --noconfirm
 
-echo "[2/8] Instalando paquetes de MigueOS..."
+echo "[2/8] Instalando paquetes de FiberDOTS..."
 sudo pacman -S --needed --noconfirm \
     $(grep -Ev '^\s*(#|$)' "$REPO/packages-migueos.txt")
 
@@ -59,17 +59,25 @@ if [ -f "$REPO/home/zshrc" ]; then
     cp "$REPO/home/zshrc" "$HOME/.zshrc"
 fi
 
+printf "%s\n" "$HOME/Pictures/Wallpapers/miku.jpg" > "$HOME/.config/migueos/current-wallpaper"
 chmod +x "$HOME/.local/bin/"* 2>/dev/null || true
 
-echo "[5/8] Instalando SDDM MigueOS..."
+echo "[5/8] Instalando SDDM FiberDOTS..."
 
-sudo mkdir -p /usr/share/sddm/themes/migueos
+sudo mkdir -p /usr/share/sddm/themes/fiberdots
 sudo cp -a "$REPO/system/sddm/theme/." \
-    /usr/share/sddm/themes/migueos/
+    /usr/share/sddm/themes/fiberdots/
 
 sudo mkdir -p /etc/sddm.conf.d
 sudo cp "$REPO/system/sddm/10-theme.conf" \
     /etc/sddm.conf.d/10-theme.conf
+
+sudo chown -R root:root /usr/share/sddm/themes/fiberdots
+
+if [ -f /etc/sddm.conf ]; then
+    sudo cp -a /etc/sddm.conf "/etc/sddm.conf.backup-$(date +%s)"
+    sudo sed -i '/^[[:space:]]*Current[[:space:]]*=/d' /etc/sddm.conf
+fi
 
 echo "[6/8] Activando servicios..."
 
@@ -101,7 +109,7 @@ if command -v hyprctl >/dev/null 2>&1 &&
 fi
 
 echo
-echo -e "${GREEN}󰣇 MigueOS instalado correctamente.${NC}"
+echo -e "${GREEN}󰣇 FiberDOTS instalado correctamente.${NC}"
 echo
 echo "Backup de la configuración anterior:"
 echo "$BACKUP"
